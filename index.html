@@ -29,6 +29,10 @@ h2{font-size:22px;margin:36px 0 10px}
 ol{margin:0;padding-left:22px}li{margin:6px 0;color:var(--dim)}li b{color:var(--ink)}
 .url{font-family:ui-monospace,monospace;color:var(--cyan);overflow-wrap:anywhere}
 .note{margin-top:28px;font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:4px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.feat b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.feat span{color:var(--dim);font-size:15px}
 @media(max-width:600px){.card{grid-template-columns:1fr}.qrwrap{display:none}.btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -49,14 +53,25 @@ ol{margin:0;padding-left:22px}li{margin:6px 0;color:var(--dim)}li b{color:var(--
     </div>
   </section>
 
-  <h2>Sa phone</h2>
+  <h2>Ano ang ginagawa ng Kanta?</h2>
+  <p>Gawing karaoke ang mga kantang nasa phone mo, kahit walang internet.</p>
+  <div class="feat">
+    <div><b>🎶 Tinatanggal ang boses</b><span>Pumili ng kanta sa phone mo. Aalisin ng app ang boses ng singer, kaya musika na lang ang matitira para ikaw ang kumanta.</span></div>
+    <div><b>📝 Lyrics na sumasabay</b><span>Kusang naghahanap ng lyrics online. Puwede mo ring i-type o ayusin ang lyrics at ang timing nito.</span></div>
+    <div><b>📺 Videoke na may number</b><span>May song number ang bawat kanta, gaya ng sa videoke. Kumanta sa phone o sa malaking screen ng Android TV.</span></div>
+    <div><b>📱 Phone bilang remote</b><span>Gamitin ang phone para pumili at magpila ng kanta habang nasa TV ang videoke.</span></div>
+    <div><b>⚡ Turbo (opsyonal)</b><span>Gamit ang libreng Kaggle account mo, mas mabilis matapos ang maraming kanta nang sabay.</span></div>
+    <div><b>💾 Backup at export</b><span>I-backup ang mga karaoke mo, o i-save bilang audio o video. Pareho ang kalidad.</span></div>
+  </div>
+
+  <h2>Paano i-install sa phone</h2>
   <ol>
     <li>Pindutin ang <b>I-download ang Kanta</b>.</li>
     <li>Buksan ang na-download na <b>Kanta.apk</b>. Kung itanong, payagan ang <b>Install unknown apps</b> para sa browser.</li>
     <li>Pindutin ang <b>Install</b>. Kung may lumang Kanta, papalitan lang ito: walang mabubura sa mga song mo.</li>
   </ol>
 
-  <h2>Sa Android TV</h2>
+  <h2>Paano i-install sa Android TV</h2>
   <ol>
     <li>Sa TV, i-install ang <b>Downloader</b> app (libre sa Play Store).</li>
     <li>Sa Downloader, i-type ang address na ito: <span class="url" id="tvurl">agricapstone.github.io/kanta-download</span></li>
