@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanta · I-download ang app</title>
+<meta name="description" content="I-download ang Kanta, ang karaoke app para sa Android phone at Android TV.">
+<style>
+/* VOICE: friendly videoke night, clear steps
+   IDEA: a videoke song-number card
+   PICTURE: big download card with the QR for TVs
+   COLOUR and TYPE: deep navy, violet, cyan accent; Rubik
+   LAYOUT: one column, button first, then steps */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap');
+:root{color-scheme:dark;--bg:#0b1020;--card:#141b33;--line:#26305a;--ink:#f3f5ff;--dim:#aab3d6;--vio:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1f5c 0,transparent 60%),var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 56px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;color:var(--dim)}
+.card{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--vio);color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:18px 28px;border-radius:18px;min-height:56px}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.meta{margin-top:10px;font-size:14px;color:var(--dim)}
+#qr{background:#fff;padding:10px;border-radius:14px;width:184px;height:184px}
+#qr img,#qr canvas{width:164px!important;height:164px!important}
+.qrcap{font-size:13px;color:var(--dim);text-align:center;margin-top:6px}
+h2{font-size:22px;margin:36px 0 10px}
+ol{margin:0;padding-left:22px}li{margin:6px 0;color:var(--dim)}li b{color:var(--ink)}
+.url{font-family:ui-monospace,monospace;color:var(--cyan);overflow-wrap:anywhere}
+.note{margin-top:28px;font-size:14px}
+@media(max-width:600px){.card{grid-template-columns:1fr}.qrwrap{display:none}.btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎤 Kanta</h1>
+  <p>Karaoke app para sa Android phone at Android TV: tinatanggal ang boses ng kanta, may lyrics na sumasabay, at videoke na may number.</p>
+
+  <section class="card">
+    <div>
+      <a class="btn" id="dl" href="https://github.com/agricapstone/kanta-download/releases/latest/download/Kanta.apk">⬇ I-download ang Kanta</a>
+      <div class="meta" id="ver">Android 8 pataas · mga 60 MB</div>
+    </div>
+    <div class="qrwrap">
+      <div id="qr" aria-label="QR code ng download page"></div>
+      <div class="qrcap">I-scan gamit ang phone</div>
+    </div>
+  </section>
+
+  <h2>Sa phone</h2>
+  <ol>
+    <li>Pindutin ang <b>I-download ang Kanta</b>.</li>
+    <li>Buksan ang na-download na <b>Kanta.apk</b>. Kung itanong, payagan ang <b>Install unknown apps</b> para sa browser.</li>
+    <li>Pindutin ang <b>Install</b>. Kung may lumang Kanta, papalitan lang ito: walang mabubura sa mga song mo.</li>
+  </ol>
+
+  <h2>Sa Android TV</h2>
+  <ol>
+    <li>Sa TV, i-install ang <b>Downloader</b> app (libre sa Play Store).</li>
+    <li>Sa Downloader, i-type ang address na ito: <span class="url" id="tvurl">agricapstone.github.io/kanta-download</span></li>
+    <li>Pindutin ang <b>I-download ang Kanta</b> gamit ang remote, tapos <b>Install</b>.</li>
+  </ol>
+
+  <p class="note">Hindi kailanman gumagamit ng mikropono ang Kanta at hindi ito nagre-record. Kusang sasabihin ng app kapag may bagong bersyon.</p>
+  <p class="note"><a href="privacy.html" style="color:var(--cyan)">Privacy policy</a></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const page = location.href.split('#')[0];
+  try { new QRCode(document.getElementById('qr'), { text: page, width: 164, height: 164, correctLevel: QRCode.CorrectLevel.M }); }
+  catch (e) { document.querySelector('.qrwrap').style.display = 'none'; }
+  fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+    if (!v) return;
+    const mb = v.sizeMb ? ' · mga ' + Math.round(v.sizeMb) + ' MB' : ' · mga 60 MB';
+    document.getElementById('ver').textContent = 'Bersyon ' + String(v.versionName || '') + ' · Android 8 pataas' + mb;
+    if (v.apk) document.getElementById('dl').href = v.apk;
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
